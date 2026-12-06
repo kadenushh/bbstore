@@ -1,0 +1,688 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="HandheldFriendly" content="true">
+<meta name="MobileOptimized" content="320">
+<meta name="theme-color" content="#101714">
+<title>BlackBerry App World - Curve Edition</title>
+<style>
+html,body{margin:0;padding:0}
+body{
+  background-color:#0b100e;
+  background-image:-webkit-gradient(linear,0% 0%,0% 100%,from(#25392c),to(#080c0a));
+  background-repeat:no-repeat;
+  color:#edf4ee;
+  font-family:"Trebuchet MS",Arial,sans-serif;
+  font-size:12px;
+  line-height:1.35;
+}
+a{color:#b5e66b;text-decoration:none}
+img{border:0}
+
+/* ---------- shell / brand ---------- */
+.shell{padding:5px;max-width:1180px;margin:0 auto}
+.top{overflow:hidden;margin-bottom:6px}
+.brand{float:left}
+.mark{
+  float:left;width:26px;height:26px;line-height:26px;text-align:center;
+  font-size:15px;font-weight:bold;color:#14200f;margin-right:7px;
+  background-color:#8bc34a;
+  background-image:-webkit-gradient(linear,0% 0%,0% 100%,from(#c7ef83),to(#5f9133));
+  -webkit-border-radius:5px;border-radius:5px;
+}
+.brandtext{float:left}
+.brand h1{font-size:11px;line-height:26px;margin:0;letter-spacing:1px;color:#edf4ee;font-weight:bold}
+.brand small{display:none;color:#9aab9f;font-size:9px;letter-spacing:1px}
+.status{display:none}
+
+/* ---------- device / screen ---------- */
+.device{
+  border:1px solid #405448;padding:3px;
+  background-color:#161f19;
+  background-image:-webkit-gradient(linear,0% 0%,0% 100%,from(#27332c),to(#141c17));
+  -webkit-border-radius:8px;border-radius:8px;
+}
+.screen{
+  border:1px solid #435b48;background-color:#0d1510;
+  -webkit-border-radius:5px;border-radius:5px;overflow:hidden;
+}
+
+/* ---------- nav ---------- */
+.nav{
+  overflow:hidden;padding:4px 6px;border-bottom:1px solid #304238;
+  background-color:#1b2820;
+  background-image:-webkit-gradient(linear,0% 0%,0% 100%,from(#26372b),to(#17231b));
+}
+.nav strong{float:left;color:#b5e66b;font-size:10px;letter-spacing:1px;line-height:18px}
+.navlinks{float:right}
+.navlinks a{display:inline-block;color:#c1d0c4;font-size:10px;padding:1px 4px;line-height:16px}
+.navlinks a.active{color:#b5e66b;font-weight:bold}
+
+/* ---------- hero (wide screens only) ---------- */
+.hero{display:none}
+.wide .hero{
+  display:block;overflow:hidden;padding:18px 20px;border-bottom:1px solid #304238;
+  background-color:#1b2b21;
+  background-image:-webkit-gradient(linear,0% 0%,100% 100%,from(#263d2c),to(#111a14));
+}
+.wide .heroart{
+  float:right;width:92px;height:92px;line-height:92px;text-align:center;margin-left:16px;
+  font-size:26px;font-weight:bold;color:#152512;letter-spacing:1px;
+  background-color:#8fc35c;
+  background-image:-webkit-gradient(linear,0% 0%,0% 100%,from(#b4e56b),to(#456d32));
+  -webkit-border-radius:18px;border-radius:18px;
+}
+.wide .hero h2{font-size:26px;line-height:1.15;margin:0 0 8px;font-weight:bold}
+.wide .hero p{margin:0;color:#c0cec3;font-size:12px;max-width:520px}
+.kicker{display:none}
+.wide .kicker{display:block;color:#b5e66b;font-size:9px;letter-spacing:2px;font-weight:bold;margin-bottom:6px}
+
+/* ---------- toolbar ---------- */
+.toolbar{padding:5px 6px;border-bottom:1px solid #304238;overflow:hidden}
+.search{display:block;margin:0 0 4px 0}
+.search input{
+  width:96%;margin:0;padding:3px 4px;
+  border:1px solid #405447;background-color:#0d1510;color:#edf4ee;
+  font-family:inherit;font-size:11px;
+}
+.chips{overflow:hidden}
+.chip{
+  display:inline-block;border:1px solid #3c5143;background-color:#152019;
+  color:#b9c9bd;padding:2px 6px;margin:0 3px 3px 0;font-size:9px;
+}
+.chip.active{background-color:#30472e;border-color:#8bc34a;color:#e1ffb7;font-weight:bold}
+select.sel{
+  width:44%;margin:0 2% 0 0;padding:2px;font-family:inherit;font-size:10px;
+  border:1px solid #3c5143;background-color:#152019;color:#c8d5ca;vertical-align:top;
+}
+
+/* ---------- detail panel ---------- */
+.detail{display:none;padding:6px;border-bottom:1px solid #304238}
+.detail.show{display:block}
+.detailinner{
+  border:1px solid #68814f;padding:8px;overflow:hidden;
+  background-color:#1a2720;
+  background-image:-webkit-gradient(linear,0% 0%,0% 100%,from(#202e24),to(#101713));
+  -webkit-border-radius:6px;border-radius:6px;
+}
+.detail p{color:#c1cec4;font-size:11px;margin:5px 0}
+.note{font-size:9px;color:#94a99a;border-top:1px solid #34463a;padding-top:6px;margin-top:6px}
+
+/* ---------- layout ---------- */
+.main{overflow:hidden;background-color:#0d1510}
+.sidebar{display:none}
+.wide .sidebar{
+  display:block;float:left;width:186px;padding:12px 8px;min-height:340px;
+  background-color:#0d1510;border-right:1px solid #304238;
+}
+.content{padding:7px}
+.wide .content{padding:14px 16px;margin-left:202px}
+
+/* ---------- sidebar links (wide) ---------- */
+.sidehead{font-size:9px;letter-spacing:1.5px;color:#8da393;margin:0 0 6px 4px}
+.sourcebtn{
+  display:block;color:#c8d5ca;padding:5px;font-size:11px;
+  border:1px solid #0d1510;
+}
+.sourcebtn.active{background-color:#1b2b20;border-color:#435c43;color:#b5e66b;font-weight:bold}
+.sourcebtn .cnt{float:right;color:#91a393;font-size:9px;font-weight:normal}
+
+/* ---------- section head ---------- */
+.sectionhead{overflow:hidden;margin:0 0 6px 0}
+.sectionhead h3{float:left;margin:0;font-size:12px;line-height:16px;font-weight:bold;color:#edf4ee}
+.sectionhead small{float:right;color:#9aab9f;font-size:9px;line-height:16px}
+.wide .sectionhead h3{font-size:15px}
+
+/* ---------- cards ---------- */
+.card{
+  display:block;padding:6px;margin:0 0 6px 0;border:1px solid #304338;
+  background-color:#18241d;
+  background-image:-webkit-gradient(linear,0% 0%,0% 100%,from(#1b2820),to(#131c17));
+  -webkit-border-radius:6px;border-radius:6px;
+}
+.wide .card{
+  -webkit-box-sizing:border-box;box-sizing:border-box;
+  display:inline-block;width:47%;margin:0 2% 12px 0;padding:11px;vertical-align:top;
+}
+.cardtop{overflow:hidden}
+.appicon{
+  float:left;width:34px;height:34px;line-height:34px;text-align:center;
+  font-size:12px;font-weight:bold;color:#dff3c4;margin-right:7px;
+  background-color:#2b4030;
+  background-image:-webkit-gradient(linear,0% 0%,0% 100%,from(#415f39),to(#203526));
+  border:1px solid #718a58;
+  -webkit-border-radius:6px;border-radius:6px;
+}
+.blue{background-color:#2b3d47;background-image:-webkit-gradient(linear,0% 0%,0% 100%,from(#426477),to(#20313d));border-color:#5f8296;color:#d8ecf5}
+.gold{background-color:#4a3c21;background-image:-webkit-gradient(linear,0% 0%,0% 100%,from(#8b713d),to(#44351f));border-color:#a58d55;color:#f7e6bd}
+.purple{background-color:#3a2d47;background-image:-webkit-gradient(linear,0% 0%,0% 100%,from(#65517c),to(#30233e));border-color:#8a76a3;color:#eadcf7}
+.cardinfo{margin-left:44px}
+.cardname{font-size:12px;font-weight:bold;color:#edf4ee}
+.meta{color:#a7b8ab;font-size:9px}
+.card p{color:#bdc9bf;font-size:10px;line-height:1.35;margin:5px 0}
+.tag{
+  display:inline-block;margin:0 0 4px 0;padding:1px 5px;font-size:9px;
+  background-color:#263a2a;color:#c9e6ae;
+}
+.cardfoot{overflow:hidden;margin-top:2px}
+.btn{
+  display:inline-block;padding:3px 7px;margin:0 4px 3px 0;font-size:10px;
+  border:1px solid #58764a;background-color:#233523;color:#d7edc4;
+  -webkit-border-radius:4px;border-radius:4px;
+}
+.btn.primary{
+  background-color:#8fc35c;
+  background-image:-webkit-gradient(linear,0% 0%,0% 100%,from(#a6d66b),to(#6f9d3e));
+  color:#15200f;font-weight:bold;border-color:#8fbd5b;
+}
+.empty{
+  padding:16px;text-align:center;color:#9aab9f;font-size:11px;
+  border:1px dashed #405448;-webkit-border-radius:6px;border-radius:6px;
+}
+.footer{padding:6px;border-top:1px solid #304238;color:#819187;font-size:9px;text-align:center}
+
+/* ---------- wide overrides ---------- */
+.wide .mark{width:38px;height:38px;line-height:38px;font-size:21px;-webkit-border-radius:9px;border-radius:9px}
+.wide .brand h1{font-size:16px;line-height:20px;margin-top:2px;letter-spacing:1.5px}
+.wide .brand small{display:block}
+.wide .status{
+  display:block;float:right;margin-top:8px;padding:5px 9px;font-size:10px;
+  color:#c7d7ca;border:1px solid #304238;background-color:#101813;
+  -webkit-border-radius:12px;border-radius:12px;
+}
+.wide .device{padding:10px;-webkit-border-radius:18px;border-radius:18px}
+.wide .nav{padding:9px 14px}
+.wide .nav strong{font-size:12px;line-height:22px}
+.wide .navlinks a{font-size:11px;padding:2px 8px;line-height:22px}
+.wide .toolbar{padding:10px 14px}
+.wide .search input{width:70%;font-size:12px;padding:5px 7px}
+.wide .detail{padding:12px 14px}
+.wide .detailinner{padding:14px}
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <div class="top">
+    <div class="brand">
+      <div class="mark">B</div>
+      <div class="brandtext">
+        <h1>BLACKBERRY APP WORLD</h1>
+        <small>CURVE 8520 EDITION / SOFTWARE ARCHIVE</small>
+      </div>
+    </div>
+    <div class="status">ONLINE</div>
+  </div>
+
+  <div class="device"><div class="screen">
+
+    <div class="nav">
+      <strong>APP WORLD</strong>
+      <span class="navlinks" id="navlinks"><a href="#" data-page="catalog">Catalogue</a><a href="#" data-page="saved">My World</a><a href="#" data-page="about">About</a></span>
+    </div>
+
+    <div class="hero">
+      <div class="heroart">BB</div>
+      <div class="kicker">THE CLASSICS NEVER LEFT</div>
+      <h2>One archive at a time.</h2>
+      <p>Browse by source first, then explore that archive's own categories. Downloads open straight from the original archive.</p>
+    </div>
+
+    <div class="toolbar">
+      <div class="search"><input id="search" type="text" value="" placeholder="Search apps or sources"></div>
+      <div class="chips" id="subchips"></div>
+    </div>
+
+    <div class="detail" id="detail"><div class="detailinner" id="detailinner"></div></div>
+
+    <div class="main">
+      <div class="sidebar" id="sources"></div>
+      <div class="content">
+        <div class="sectionhead">
+          <h3 id="heading">All sources</h3>
+          <small id="count"></small>
+        </div>
+        <div class="grid" id="grid"></div>
+      </div>
+    </div>
+
+    <div class="footer">UNOFFICIAL COMMUNITY INDEX / RIGHTS REMAIN WITH THEIR OWNERS</div>
+
+  </div></div>
+</div>
+
+<script type="text/javascript">
+/* ============================================================
+   BlackBerry Curve 8520 build - ES3 safe, no JSON, no arrow
+   functions, no template strings, no querySelector, no flexbox.
+   ============================================================ */
+
+var items=[
+{id:"bbinfo",source:"Lunar BlackBerry Archive",sub:"Utilities",name:"BBInfo",kind:"Native BlackBerry utility",icon:"BI",tone:"blue",desc:"Device information utility preserved in the BlackBerry OS archive.",format:"COD",download:"https://archive.lunar-project.org/BlackBerry%20OS/Apps/Utilities/bbinfo.cod",compat:"Native BlackBerry OS package. Confirm OS and device compatibility before loading."},
+{id:"charger",source:"Lunar BlackBerry Archive",sub:"Utilities",name:"Charger Alarm",kind:"Native BlackBerry utility",icon:"CA",tone:"green",desc:"A charger alarm utility from the preserved BlackBerry software collection.",format:"COD",download:"https://archive.lunar-project.org/BlackBerry%20OS/Apps/Utilities/Charger_Alarm_Blackberry.cod",compat:"Native BlackBerry OS package. Check OS compatibility; archive files are supplied as-is."},
+{id:"lunarcal",source:"Lunar BlackBerry Archive",sub:"Productivity",name:"Lunar Calendar",kind:"Native BlackBerry utility",icon:"LC",tone:"purple",desc:"Calendar utility preserved in the Lunar BlackBerry archive.",format:"COD",download:"https://archive.lunar-project.org/BlackBerry%20OS/Apps/Utilities/LunarCalendar.cod",compat:"Native BlackBerry OS package. Check OS compatibility and installation requirements."},
+{id:"autotext",source:"Lunar BlackBerry Archive",sub:"Utilities",name:"Autotext archive",kind:"BlackBerry utility bundle",icon:"AT",tone:"gold",desc:"An archived Autotext package from the BlackBerry utilities directory.",format:"RAR",download:"https://archive.lunar-project.org/BlackBerry%20OS/Apps/Utilities/Autotext.rar",compat:"Archive file, not a directly installable COD. Extract and inspect contents before use."},
+{id:"snake",source:"J2ME 100 Games",sub:"Arcade",name:"Retro Snake",kind:"Java ME arcade game - 17.3 KB",icon:"SN",tone:"green",desc:"Guide the snake, eat apples and avoid your own tail. Classic keypad-first arcade gameplay.",format:"JAR",download:"https://github.com/agneay/j2me-100-games/releases/download/game-001-v1.0.0/RetroSnake.jar",compat:"Java ME CLDC 1.0 / MIDP 2.0. Emulator-tested; not yet reported verified on real phone hardware."},
+{id:"paddle",source:"J2ME 100 Games",sub:"Arcade",name:"Pixel Paddle",kind:"Java ME arcade game - 17.1 KB",icon:"PP",tone:"blue",desc:"A pocket-sized paddle-and-ball arcade challenge built for numeric keypads.",format:"JAR",download:"https://github.com/agneay/j2me-100-games/releases/download/game-002-v1.0.0/PixelPaddle.jar",compat:"Java ME CLDC 1.0 / MIDP 2.0. Emulator-tested; not yet reported verified on real phone hardware."},
+{id:"blockfall",source:"J2ME 100 Games",sub:"Puzzle",name:"Block Fall",kind:"Java ME puzzle game - 18.4 KB",icon:"BF",tone:"purple",desc:"Rotate and drop falling blocks to clear rows in a classic puzzle format.",format:"JAR",download:"https://github.com/agneay/j2me-100-games/releases/download/game-003-v1.0.0/BlockFall.jar",compat:"Java ME CLDC 1.0 / MIDP 2.0. Emulator-tested; not yet reported verified on real phone hardware."},
+{id:"minesweep",source:"J2ME 100 Games",sub:"Puzzle",name:"Mine Sweep",kind:"Java ME puzzle game - 18.1 KB",icon:"MS",tone:"gold",desc:"A compact keypad-friendly mine-clearing puzzle.",format:"JAR",download:"https://github.com/agneay/j2me-100-games/releases/download/game-004-v1.0.0/MineSweep.jar",compat:"Java ME CLDC 1.0 / MIDP 2.0. Emulator-tested; not yet reported verified on real phone hardware."},
+{id:"chess",source:"J2ME 100 Games",sub:"Board",name:"Keypad Chess",kind:"Java ME board game - 21.6 KB",icon:"KC",tone:"blue",desc:"Full-rules chess against an AI, designed to be played entirely with the phone keypad.",format:"JAR",download:"https://github.com/agneay/j2me-100-games/releases/download/game-005-v1.0.0/KeypadChess.jar",compat:"Java ME CLDC 1.0 / MIDP 2.0. Emulator-tested; not yet reported verified on real phone hardware."},
+{id:"brick",source:"J2ME 100 Games",sub:"Arcade",name:"Brick Buster",kind:"Java ME arcade game - 18.5 KB",icon:"BB",tone:"gold",desc:"Break through rows of bricks in a retro paddle game.",format:"JAR",download:"https://github.com/agneay/j2me-100-games/releases/download/game-006-v1.0.0/BrickBuster.jar",compat:"Java ME CLDC 1.0 / MIDP 2.0. Emulator-tested; not yet reported verified on real phone hardware."},
+{id:"numbers",source:"J2ME 100 Games",sub:"Puzzle",name:"Number Place",kind:"Java ME puzzle game - 18.5 KB",icon:"NP",tone:"green",desc:"A mobile number-placement logic puzzle for patient minds and tiny screens.",format:"JAR",download:"https://github.com/agneay/j2me-100-games/releases/download/game-007-v1.0.0/NumberPlace.jar",compat:"Java ME CLDC 1.0 / MIDP 2.0. Emulator-tested; not yet reported verified on real phone hardware."},
+{id:"jumper",source:"J2ME 100 Games",sub:"Platformer",name:"Pixel Jumper",kind:"Java ME platformer - 22.2 KB",icon:"PJ",tone:"purple",desc:"Eight scrolling levels packed with pits, spikes, springs and enemies.",format:"JAR",download:"https://github.com/agneay/j2me-100-games/releases/download/game-008-v1.0.0/PixelJumper.jar",compat:"Java ME CLDC 1.0 / MIDP 2.0. Emulator-tested; not yet reported verified on real phone hardware."},
+{id:"traffic",source:"J2ME 100 Games",sub:"Racing",name:"Traffic Dash",kind:"Java ME racing game - 18.3 KB",icon:"TD",tone:"blue",desc:"Dodge traffic and race the clock in a compact highway challenge.",format:"JAR",download:"https://github.com/agneay/j2me-100-games/releases/download/game-009-v1.0.0/TrafficDash.jar",compat:"Java ME CLDC 1.0 / MIDP 2.0. Emulator-tested; not yet reported verified on real phone hardware."},
+{id:"tower",source:"J2ME 100 Games",sub:"Strategy",name:"Tower Guard",kind:"Java ME strategy game - 19.8 KB",icon:"TG",tone:"gold",desc:"Build and upgrade defensive towers to hold back waves of monsters.",format:"JAR",download:"https://github.com/agneay/j2me-100-games/releases/download/game-010-v1.0.0/TowerGuard.jar",compat:"Java ME CLDC 1.0 / MIDP 2.0. Emulator-tested; not yet reported verified on real phone hardware."},
+{id:"backtojava",source:"Back to Java",sub:"Browser arcade",name:"Back to Java Arcade",kind:"Browser-based J2ME collection",icon:"JA",tone:"blue",desc:"Play preserved feature-phone favourites in a modern browser. This is a web launch, not a JAR download.",format:"WEB",launch:"https://backtojava.com/",compat:"Runs in a modern browser. Not a native BlackBerry installation."},
+{id:"bitpocket",source:"BitPocket",sub:"JAR library",name:"BitPocket Library",kind:"Browser J2ME emulator",icon:"BP",tone:"green",desc:"Phone-inspired browser library and emulator for loading JAR games you already have.",format:"WEB",launch:"https://32bitz.com/bitpocket",compat:"Runs in a modern browser. Not a native BlackBerry installation."},
+{id:"jemul",source:"JeMul",sub:"Emulator",name:"JeMul Emulator",kind:"Java ME browser emulator",icon:"JM",tone:"blue",desc:"Browser-based Java ME emulator and game library with configurable keypad controls.",format:"WEB",launch:"https://aibachkhoa.com/jemul",compat:"Browser edition. Not a native BlackBerry installation."},
+{id:"snackbreak",source:"Snackbreak Games",sub:"Paid J2ME games",name:"Bubu Kong's Revenge",kind:"Java ME game - JAR/JAD",icon:"SB",tone:"gold",desc:"An original jungle action-platform game. The developer sells Java ME editions for multiple classic phone screen sizes.",format:"PURCHASE",launch:"https://www.snackbreakgames.com/games/retro/j2me/",compat:"Paid download. The developer supplies JAR/JAD files after purchase; this catalogue does not bypass payment."}
+];
+
+var sourceInfo={
+"Lunar BlackBerry Archive":{icon:"LB",desc:"Native BlackBerry OS software, utilities and legacy applications."},
+"J2ME 100 Games":{icon:"J2",desc:"100 original Java ME keypad games, distributed as individual JAR files."},
+"Back to Java":{icon:"JA",desc:"A browser arcade for classic Java phone games."},
+"BitPocket":{icon:"BP",desc:"Browser-based J2ME library and emulator."},
+"JeMul":{icon:"JM",desc:"Java ME emulator and browser game library."},
+"Snackbreak Games":{icon:"SB",desc:"Original Java ME games from an independent developer."}
+};
+
+/* ---------------- state ---------------- */
+var page="catalog";
+var selectedSource="All";
+var selectedSub="All";
+var saved=[];
+var WIDE=false;
+
+try{ WIDE = ((document.documentElement.clientWidth||window.innerWidth||320) >= 620); }catch(e){ WIDE=false; }
+if(WIDE){ try{ document.documentElement.className="wide"; }catch(e){} }
+
+/* ---------------- tiny helpers ---------------- */
+function byId(id){ return document.getElementById(id); }
+
+function makeEl(tag,cls,html){
+  var e=document.createElement(tag);
+  if(cls){ e.className=cls; }
+  if(html!==null && html!==undefined){ e.innerHTML=html; }
+  return e;
+}
+
+/* an <a> is used for every control: the trackpad can focus links,
+   a plain <div onclick> would be unreachable on the 8520. */
+function makeLink(cls,html,fn){
+  var a=document.createElement("a");
+  a.className=cls;
+  a.href="#";
+  a.innerHTML=html;
+  a.onclick=function(){ if(fn){ fn(); } return false; };
+  return a;
+}
+
+function makeExtLink(cls,html,href,target){
+  var a=document.createElement("a");
+  a.className=cls;
+  a.href=href;
+  a.innerHTML=html;
+  if(target){ a.target=target; }
+  return a;
+}
+
+function inArr(arr,v){
+  for(var i=0;i<arr.length;i++){ if(arr[i]===v){ return true; } }
+  return false;
+}
+
+function countSource(name){
+  var n=0;
+  for(var i=0;i<items.length;i++){ if(items[i].source===name){ n++; } }
+  return n;
+}
+
+function shortFormat(x){
+  var f=x.format||"";
+  var p=f.indexOf(" + ");
+  return p>0 ? f.substring(0,p) : f;
+}
+
+/* ---------------- saved list (no JSON, no localStorage crash) ---------------- */
+function loadSaved(){
+  saved=[];
+  try{
+    var raw=window.localStorage ? window.localStorage.getItem("curveSaved") : null;
+    if(raw && raw.length){ saved=raw.split(","); }
+  }catch(e){ saved=[]; }
+}
+function persist(){
+  try{
+    if(window.localStorage){ window.localStorage.setItem("curveSaved",saved.join(",")); }
+  }catch(e){}
+}
+function isSaved(id){ return inArr(saved,id); }
+function toggleSaved(id){
+  if(isSaved(id)){
+    var out=[];
+    for(var i=0;i<saved.length;i++){ if(saved[i]!==id){ out.push(saved[i]); } }
+    saved=out;
+  } else {
+    saved.push(id);
+  }
+  persist();
+}
+
+/* ---------------- source list ---------------- */
+function sourceNames(){
+  var out=["All"];
+  for(var k in sourceInfo){
+    if(sourceInfo.hasOwnProperty(k)){ out.push(k); }
+  }
+  return out;
+}
+
+function subNames(){
+  var out=[];
+  if(selectedSource==="All"){ return out; }
+  for(var i=0;i<items.length;i++){
+    if(items[i].source===selectedSource && !inArr(out,items[i].sub)){ out.push(items[i].sub); }
+  }
+  return out;
+}
+
+/* ---------------- controls ---------------- */
+function buildSourceSelect(){
+  var s=document.createElement("select");
+  s.className="sel";
+  var names=sourceNames();
+  for(var i=0;i<names.length;i++){
+    var o=document.createElement("option");
+    o.value=names[i];
+    o.innerHTML = (names[i]==="All") ? "All sources" : names[i];
+    if(names[i]===selectedSource){ o.selected=true; }
+    s.appendChild(o);
+  }
+  s.onchange=function(){
+    selectedSource=this.value;
+    selectedSub="All";
+    hideDetail();
+    render();
+  };
+  return s;
+}
+
+function buildSubSelect(){
+  var s=document.createElement("select");
+  s.className="sel";
+  var subs=subNames();
+  var all=document.createElement("option");
+  all.value="All";
+  all.innerHTML="All categories";
+  if(selectedSub==="All"){ all.selected=true; }
+  s.appendChild(all);
+  for(var i=0;i<subs.length;i++){
+    var o=document.createElement("option");
+    o.value=subs[i];
+    o.innerHTML=subs[i];
+    if(subs[i]===selectedSub){ o.selected=true; }
+    s.appendChild(o);
+  }
+  s.disabled = (subs.length===0);
+  s.onchange=function(){
+    selectedSub=this.value;
+    hideDetail();
+    render();
+  };
+  return s;
+}
+
+function renderSidebar(){
+  var box=byId("sources");
+  if(!box){ return; }
+  box.innerHTML="<div class=\"sidehead\">SOURCES</div>";
+  var names=sourceNames();
+  for(var i=0;i<names.length;i++){
+    var name=names[i];
+    var n = (name==="All") ? items.length : countSource(name);
+    var label = (name==="All") ? "* All sources" : name;
+    box.appendChild(makeLink(
+      "sourcebtn"+(selectedSource===name?" active":""),
+      "<span class=\"cnt\">"+n+"</span>"+label,
+      (function(v){ return function(){ selectedSource=v; selectedSub="All"; hideDetail(); render(); }; })(name)
+    ));
+  }
+}
+
+function renderChips(box){
+  var subs=subNames();
+  if(!subs.length){ return; }
+  var all=["All"];
+  for(var i=0;i<subs.length;i++){ all.push(subs[i]); }
+  for(var j=0;j<all.length;j++){
+    box.appendChild(makeLink(
+      "chip"+(selectedSub===all[j]?" active":""),
+      (all[j]==="All"?"All":all[j]),
+      (function(v){ return function(){ selectedSub=v; hideDetail(); render(); }; })(all[j])
+    ));
+  }
+}
+
+function renderControls(){
+  var box=byId("subchips");
+  box.innerHTML="";
+  if(WIDE){
+    renderSidebar();
+    renderChips(box);
+  } else {
+    box.appendChild(buildSourceSelect());
+    box.appendChild(buildSubSelect());
+  }
+}
+
+/* ---------------- cards ---------------- */
+function primaryAction(x){
+  if(x.download){
+    return makeExtLink("btn primary","DOWNLOAD "+shortFormat(x),x.download,null);
+  }
+  var label = (x.format==="PURCHASE") ? "VIEW STORE >" : "LAUNCH APP >";
+  return makeExtLink("btn primary",label,x.launch,"_blank");
+}
+
+function buildCard(x){
+  var card=makeEl("div","card");
+
+  var top=makeEl("div","cardtop");
+  top.appendChild(makeEl("div","appicon "+(x.tone||""),x.icon));
+  top.appendChild(makeEl("div","cardinfo",
+    "<div class=\"cardname\">"+x.name+"</div><div class=\"meta\">"+x.kind+"</div>"));
+  card.appendChild(top);
+
+  card.appendChild(makeEl("div","tag",x.sub+" / "+x.format));
+  card.appendChild(makeEl("p",null,x.desc));
+
+  var foot=makeEl("div","cardfoot");
+  foot.appendChild(primaryAction(x));
+  foot.appendChild(makeLink("btn","DETAILS",(function(it){ return function(){ openDetail(it); }; })(x)));
+  card.appendChild(foot);
+
+  return card;
+}
+
+function buildSourceCard(src){
+  var info=sourceInfo[src];
+  var n=0;
+  var subs=[];
+  for(var i=0;i<items.length;i++){
+    if(items[i].source===src){
+      n++;
+      if(!inArr(subs,items[i].sub)){ subs.push(items[i].sub); }
+    }
+  }
+  var card=makeEl("div","card");
+
+  var top=makeEl("div","cardtop");
+  top.appendChild(makeEl("div","appicon",info.icon));
+  top.appendChild(makeEl("div","cardinfo",
+    "<div class=\"cardname\">"+src+"</div><div class=\"meta\">"+n+" entries / "+subs.length+" categories</div>"));
+  card.appendChild(top);
+
+  card.appendChild(makeEl("p",null,info.desc));
+
+  var foot=makeEl("div","cardfoot");
+  foot.appendChild(makeLink("btn primary","BROWSE SOURCE >",
+    (function(v){ return function(){ selectedSource=v; selectedSub="All"; render(); }; })(src)));
+  card.appendChild(foot);
+
+  return card;
+}
+
+/* ---------------- detail panel ---------------- */
+function hideDetail(){
+  var d=byId("detail");
+  if(d){ d.className="detail"; }
+  var i=byId("detailinner");
+  if(i){ i.innerHTML=""; }
+}
+
+function openDetail(x){
+  var d=byId("detail");
+  var inner=byId("detailinner");
+  if(!d||!inner){ return; }
+  inner.innerHTML="";
+
+  var top=makeEl("div","cardtop");
+  top.appendChild(makeEl("div","appicon "+(x.tone||""),x.icon));
+  top.appendChild(makeEl("div","cardinfo",
+    "<div class=\"cardname\">"+x.name+"</div><div class=\"meta\">"+x.kind+" / "+x.source+"</div>"));
+  inner.appendChild(top);
+
+  inner.appendChild(makeEl("p",null,x.desc));
+  inner.appendChild(makeEl("div","tag",x.source+" / "+x.sub+" / "+x.format));
+
+  var act=makeEl("div","cardfoot");
+  act.appendChild(primaryAction(x));
+
+  var sv=makeLink("btn",isSaved(x.id)?"SAVED - REMOVE":"SAVE TO MY WORLD",null);
+  sv.onclick=function(){
+    toggleSaved(x.id);
+    openDetail(x);
+    return false;
+  };
+  act.appendChild(sv);
+
+  act.appendChild(makeLink("btn","CLOSE",function(){ hideDetail(); }));
+  inner.appendChild(act);
+
+  inner.appendChild(makeEl("p","note","COMPATIBILITY: "+x.compat));
+
+  d.className="detail show";
+  try{ window.scrollTo(0,0); }catch(e){}
+}
+
+/* ---------------- grid ---------------- */
+function renderGrid(){
+  var grid=byId("grid");
+  var head=byId("heading");
+  var cnt=byId("count");
+  grid.innerHTML="";
+
+  if(page==="about"){
+    head.innerHTML="About";
+    cnt.innerHTML="";
+    grid.appendChild(makeEl("div","empty",
+      "This is an independent fan-made directory, not an official BlackBerry service. Files link to their original archive or publisher; direct downloads are offered only where a public file URL exists. Native BlackBerry COD packages and Java ME JAR files are different formats and are not interchangeable."+
+      "<br><br>"+
+      "Heads up: some hosts now require TLS 1.2, which BlackBerry OS 5 does not support. If a download fails on the phone, grab the file on a computer and copy it to the memory card."));
+    return;
+  }
+
+  var q="";
+  var si=byId("search");
+  if(si && si.value){ q=si.value.toLowerCase(); }
+
+  var list=[];
+  var i, x, hay;
+  for(i=0;i<items.length;i++){
+    x=items[i];
+    if(selectedSource!=="All" && x.source!==selectedSource){ continue; }
+    if(selectedSub!=="All" && x.sub!==selectedSub){ continue; }
+    if(page==="saved" && !isSaved(x.id)){ continue; }
+    if(q){
+      hay=(x.name+" "+x.source+" "+x.sub+" "+x.kind+" "+x.desc).toLowerCase();
+      if(hay.indexOf(q)<0){ continue; }
+    }
+    list.push(x);
+  }
+
+  if(page==="saved"){ head.innerHTML="My World"; }
+  else if(selectedSource==="All"){ head.innerHTML="All sources"; }
+  else { head.innerHTML=selectedSource; }
+
+  if(WIDE){
+    cnt.innerHTML = (page==="saved") ? (list.length+" saved") : (list.length+" entries");
+  } else {
+    cnt.innerHTML = (list.length+" items");
+  }
+
+  if(!list.length){
+    grid.appendChild(makeEl("div","empty","No entries here. Try another source, category or search."));
+    return;
+  }
+
+  if(page==="catalog" && selectedSource==="All" && !q){
+    var names=sourceNames();
+    for(i=1;i<names.length;i++){ grid.appendChild(buildSourceCard(names[i])); }
+    return;
+  }
+
+  for(i=0;i<list.length;i++){ grid.appendChild(buildCard(list[i])); }
+}
+
+/* ---------------- master render ---------------- */
+function render(){
+  renderControls();
+  renderGrid();
+}
+
+/* ---------------- nav ---------------- */
+var navlinks=byId("navlinks").getElementsByTagName("a");
+
+function paintNav(){
+  for(var i=0;i<navlinks.length;i++){
+    var a=navlinks[i];
+    var p=a.getAttribute("data-page");
+    a.className = (p===page) ? "active" : "";
+  }
+}
+
+function setPage(p){
+  page=p;
+  if(p==="saved" || p==="catalog"){ selectedSource="All"; selectedSub="All"; }
+  hideDetail();
+  paintNav();
+  render();
+  try{ window.scrollTo(0,0); }catch(e){}
+}
+
+for(var n=0;n<navlinks.length;n++){
+  navlinks[n].onclick=(function(a){
+    return function(){
+      setPage(a.getAttribute("data-page"));
+      return false;
+    };
+  })(navlinks[n]);
+}
+
+/* ---------------- search ---------------- */
+var searchInput=byId("search");
+if(searchInput){
+  searchInput.onkeyup=function(){ renderGrid(); };
+  searchInput.onchange=function(){ renderGrid(); };
+}
+
+/* ---------------- boot ---------------- */
+loadSaved();
+paintNav();
+render();
+</script>
+</body>
+</html>
