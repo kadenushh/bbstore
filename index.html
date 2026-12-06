@@ -210,7 +210,7 @@ select.sel{
       <div class="mark">B</div>
       <div class="brandtext">
         <h1>BLACKBERRY APP WORLD</h1>
-        <small>CURVE 8520 EDITION / SOFTWARE ARCHIVE</small>
+        <small>CURVE 8520 EDITION / JAR ARCHIVE</small>
       </div>
     </div>
     <div class="status">ONLINE</div>
@@ -224,14 +224,14 @@ select.sel{
     </div>
 
     <div class="hero">
-      <div class="heroart">BB</div>
-      <div class="kicker">THE CLASSICS NEVER LEFT</div>
-      <h2>One archive at a time.</h2>
-      <p>Browse by source first, then explore that archive's own categories. Downloads open straight from the original archive.</p>
+      <div class="heroart">JAR</div>
+      <div class="kicker">JAVA ME ARCHIVE</div>
+      <h2>JAR files only.</h2>
+      <p>Ten original Java ME games, ready to download as .jar files. Browse by category or search the shelf.</p>
     </div>
 
     <div class="toolbar">
-      <div class="search"><input id="search" type="text" value="" placeholder="Search apps or sources"></div>
+      <div class="search"><input id="search" type="text" value="" placeholder="Search JAR games or categories"></div>
       <div class="chips" id="subchips"></div>
     </div>
 
@@ -248,22 +248,19 @@ select.sel{
       </div>
     </div>
 
-    <div class="footer">UNOFFICIAL COMMUNITY INDEX / RIGHTS REMAIN WITH THEIR OWNERS</div>
+    <div class="footer">UNOFFICIAL JAR INDEX / RIGHTS REMAIN WITH THEIR OWNERS</div>
 
   </div></div>
 </div>
 
 <script type="text/javascript">
 /* ============================================================
-   BlackBerry Curve 8520 build - ES3 safe, no JSON, no arrow
-   functions, no template strings, no querySelector, no flexbox.
+   BlackBerry Curve 8520 build - JAR-only ES3 version
+   No JSON, no arrow functions, no template strings,
+   no querySelector, no flexbox.
    ============================================================ */
 
 var items=[
-{id:"bbinfo",source:"Lunar BlackBerry Archive",sub:"Utilities",name:"BBInfo",kind:"Native BlackBerry utility",icon:"BI",tone:"blue",desc:"Device information utility preserved in the BlackBerry OS archive.",format:"COD",download:"https://archive.lunar-project.org/BlackBerry%20OS/Apps/Utilities/bbinfo.cod",compat:"Native BlackBerry OS package. Confirm OS and device compatibility before loading."},
-{id:"charger",source:"Lunar BlackBerry Archive",sub:"Utilities",name:"Charger Alarm",kind:"Native BlackBerry utility",icon:"CA",tone:"green",desc:"A charger alarm utility from the preserved BlackBerry software collection.",format:"COD",download:"https://archive.lunar-project.org/BlackBerry%20OS/Apps/Utilities/Charger_Alarm_Blackberry.cod",compat:"Native BlackBerry OS package. Check OS compatibility; archive files are supplied as-is."},
-{id:"lunarcal",source:"Lunar BlackBerry Archive",sub:"Productivity",name:"Lunar Calendar",kind:"Native BlackBerry utility",icon:"LC",tone:"purple",desc:"Calendar utility preserved in the Lunar BlackBerry archive.",format:"COD",download:"https://archive.lunar-project.org/BlackBerry%20OS/Apps/Utilities/LunarCalendar.cod",compat:"Native BlackBerry OS package. Check OS compatibility and installation requirements."},
-{id:"autotext",source:"Lunar BlackBerry Archive",sub:"Utilities",name:"Autotext archive",kind:"BlackBerry utility bundle",icon:"AT",tone:"gold",desc:"An archived Autotext package from the BlackBerry utilities directory.",format:"RAR",download:"https://archive.lunar-project.org/BlackBerry%20OS/Apps/Utilities/Autotext.rar",compat:"Archive file, not a directly installable COD. Extract and inspect contents before use."},
 {id:"snake",source:"J2ME 100 Games",sub:"Arcade",name:"Retro Snake",kind:"Java ME arcade game - 17.3 KB",icon:"SN",tone:"green",desc:"Guide the snake, eat apples and avoid your own tail. Classic keypad-first arcade gameplay.",format:"JAR",download:"https://github.com/agneay/j2me-100-games/releases/download/game-001-v1.0.0/RetroSnake.jar",compat:"Java ME CLDC 1.0 / MIDP 2.0. Emulator-tested; not yet reported verified on real phone hardware."},
 {id:"paddle",source:"J2ME 100 Games",sub:"Arcade",name:"Pixel Paddle",kind:"Java ME arcade game - 17.1 KB",icon:"PP",tone:"blue",desc:"A pocket-sized paddle-and-ball arcade challenge built for numeric keypads.",format:"JAR",download:"https://github.com/agneay/j2me-100-games/releases/download/game-002-v1.0.0/PixelPaddle.jar",compat:"Java ME CLDC 1.0 / MIDP 2.0. Emulator-tested; not yet reported verified on real phone hardware."},
 {id:"blockfall",source:"J2ME 100 Games",sub:"Puzzle",name:"Block Fall",kind:"Java ME puzzle game - 18.4 KB",icon:"BF",tone:"purple",desc:"Rotate and drop falling blocks to clear rows in a classic puzzle format.",format:"JAR",download:"https://github.com/agneay/j2me-100-games/releases/download/game-003-v1.0.0/BlockFall.jar",compat:"Java ME CLDC 1.0 / MIDP 2.0. Emulator-tested; not yet reported verified on real phone hardware."},
@@ -273,20 +270,11 @@ var items=[
 {id:"numbers",source:"J2ME 100 Games",sub:"Puzzle",name:"Number Place",kind:"Java ME puzzle game - 18.5 KB",icon:"NP",tone:"green",desc:"A mobile number-placement logic puzzle for patient minds and tiny screens.",format:"JAR",download:"https://github.com/agneay/j2me-100-games/releases/download/game-007-v1.0.0/NumberPlace.jar",compat:"Java ME CLDC 1.0 / MIDP 2.0. Emulator-tested; not yet reported verified on real phone hardware."},
 {id:"jumper",source:"J2ME 100 Games",sub:"Platformer",name:"Pixel Jumper",kind:"Java ME platformer - 22.2 KB",icon:"PJ",tone:"purple",desc:"Eight scrolling levels packed with pits, spikes, springs and enemies.",format:"JAR",download:"https://github.com/agneay/j2me-100-games/releases/download/game-008-v1.0.0/PixelJumper.jar",compat:"Java ME CLDC 1.0 / MIDP 2.0. Emulator-tested; not yet reported verified on real phone hardware."},
 {id:"traffic",source:"J2ME 100 Games",sub:"Racing",name:"Traffic Dash",kind:"Java ME racing game - 18.3 KB",icon:"TD",tone:"blue",desc:"Dodge traffic and race the clock in a compact highway challenge.",format:"JAR",download:"https://github.com/agneay/j2me-100-games/releases/download/game-009-v1.0.0/TrafficDash.jar",compat:"Java ME CLDC 1.0 / MIDP 2.0. Emulator-tested; not yet reported verified on real phone hardware."},
-{id:"tower",source:"J2ME 100 Games",sub:"Strategy",name:"Tower Guard",kind:"Java ME strategy game - 19.8 KB",icon:"TG",tone:"gold",desc:"Build and upgrade defensive towers to hold back waves of monsters.",format:"JAR",download:"https://github.com/agneay/j2me-100-games/releases/download/game-010-v1.0.0/TowerGuard.jar",compat:"Java ME CLDC 1.0 / MIDP 2.0. Emulator-tested; not yet reported verified on real phone hardware."},
-{id:"backtojava",source:"Back to Java",sub:"Browser arcade",name:"Back to Java Arcade",kind:"Browser-based J2ME collection",icon:"JA",tone:"blue",desc:"Play preserved feature-phone favourites in a modern browser. This is a web launch, not a JAR download.",format:"WEB",launch:"https://backtojava.com/",compat:"Runs in a modern browser. Not a native BlackBerry installation."},
-{id:"bitpocket",source:"BitPocket",sub:"JAR library",name:"BitPocket Library",kind:"Browser J2ME emulator",icon:"BP",tone:"green",desc:"Phone-inspired browser library and emulator for loading JAR games you already have.",format:"WEB",launch:"https://32bitz.com/bitpocket",compat:"Runs in a modern browser. Not a native BlackBerry installation."},
-{id:"jemul",source:"JeMul",sub:"Emulator",name:"JeMul Emulator",kind:"Java ME browser emulator",icon:"JM",tone:"blue",desc:"Browser-based Java ME emulator and game library with configurable keypad controls.",format:"WEB",launch:"https://aibachkhoa.com/jemul",compat:"Browser edition. Not a native BlackBerry installation."},
-{id:"snackbreak",source:"Snackbreak Games",sub:"Paid J2ME games",name:"Bubu Kong's Revenge",kind:"Java ME game - JAR/JAD",icon:"SB",tone:"gold",desc:"An original jungle action-platform game. The developer sells Java ME editions for multiple classic phone screen sizes.",format:"PURCHASE",launch:"https://www.snackbreakgames.com/games/retro/j2me/",compat:"Paid download. The developer supplies JAR/JAD files after purchase; this catalogue does not bypass payment."}
+{id:"tower",source:"J2ME 100 Games",sub:"Strategy",name:"Tower Guard",kind:"Java ME strategy game - 19.8 KB",icon:"TG",tone:"gold",desc:"Build and upgrade defensive towers to hold back waves of monsters.",format:"JAR",download:"https://github.com/agneay/j2me-100-games/releases/download/game-010-v1.0.0/TowerGuard.jar",compat:"Java ME CLDC 1.0 / MIDP 2.0. Emulator-tested; not yet reported verified on real phone hardware."}
 ];
 
 var sourceInfo={
-"Lunar BlackBerry Archive":{icon:"LB",desc:"Native BlackBerry OS software, utilities and legacy applications."},
-"J2ME 100 Games":{icon:"J2",desc:"100 original Java ME keypad games, distributed as individual JAR files."},
-"Back to Java":{icon:"JA",desc:"A browser arcade for classic Java phone games."},
-"BitPocket":{icon:"BP",desc:"Browser-based J2ME library and emulator."},
-"JeMul":{icon:"JM",desc:"Java ME emulator and browser game library."},
-"Snackbreak Games":{icon:"SB",desc:"Original Java ME games from an independent developer."}
+"J2ME 100 Games":{icon:"J2",desc:"Original Java ME keypad games, distributed as individual JAR files."}
 };
 
 /* ---------------- state ---------------- */
@@ -309,8 +297,6 @@ function makeEl(tag,cls,html){
   return e;
 }
 
-/* an <a> is used for every control: the trackpad can focus links,
-   a plain <div onclick> would be unreachable on the 8520. */
 function makeLink(cls,html,fn){
   var a=document.createElement("a");
   a.className=cls;
@@ -346,17 +332,17 @@ function shortFormat(x){
   return p>0 ? f.substring(0,p) : f;
 }
 
-/* ---------------- saved list (no JSON, no localStorage crash) ---------------- */
+/* ---------------- saved list ---------------- */
 function loadSaved(){
   saved=[];
   try{
-    var raw=window.localStorage ? window.localStorage.getItem("curveSaved") : null;
+    var raw=window.localStorage ? window.localStorage.getItem("curveSavedJar") : null;
     if(raw && raw.length){ saved=raw.split(","); }
   }catch(e){ saved=[]; }
 }
 function persist(){
   try{
-    if(window.localStorage){ window.localStorage.setItem("curveSaved",saved.join(",")); }
+    if(window.localStorage){ window.localStorage.setItem("curveSavedJar",saved.join(",")); }
   }catch(e){}
 }
 function isSaved(id){ return inArr(saved,id); }
@@ -483,8 +469,7 @@ function primaryAction(x){
   if(x.download){
     return makeExtLink("btn primary","DOWNLOAD "+shortFormat(x),x.download,null);
   }
-  var label = (x.format==="PURCHASE") ? "VIEW STORE >" : "LAUNCH APP >";
-  return makeExtLink("btn primary",label,x.launch,"_blank");
+  return makeExtLink("btn primary","OPEN",x.launch,"_blank");
 }
 
 function buildCard(x){
@@ -522,13 +507,13 @@ function buildSourceCard(src){
   var top=makeEl("div","cardtop");
   top.appendChild(makeEl("div","appicon",info.icon));
   top.appendChild(makeEl("div","cardinfo",
-    "<div class=\"cardname\">"+src+"</div><div class=\"meta\">"+n+" entries / "+subs.length+" categories</div>"));
+    "<div class=\"cardname\">"+src+"</div><div class=\"meta\">"+n+" JARs / "+subs.length+" categories</div>"));
   card.appendChild(top);
 
   card.appendChild(makeEl("p",null,info.desc));
 
   var foot=makeEl("div","cardfoot");
-  foot.appendChild(makeLink("btn primary","BROWSE SOURCE >",
+  foot.appendChild(makeLink("btn primary","BROWSE JARs >",
     (function(v){ return function(){ selectedSource=v; selectedSub="All"; render(); }; })(src)));
   card.appendChild(foot);
 
@@ -589,9 +574,9 @@ function renderGrid(){
     head.innerHTML="About";
     cnt.innerHTML="";
     grid.appendChild(makeEl("div","empty",
-      "This is an independent fan-made directory, not an official BlackBerry service. Files link to their original archive or publisher; direct downloads are offered only where a public file URL exists. Native BlackBerry COD packages and Java ME JAR files are different formats and are not interchangeable."+
+      "This is an independent, fan-made JAR-only directory for Java ME games. Every entry here is a direct .jar download from the J2ME 100 Games archive. There are no COD, RAR, WEB or paid-store entries in this build."+
       "<br><br>"+
-      "Heads up: some hosts now require TLS 1.2, which BlackBerry OS 5 does not support. If a download fails on the phone, grab the file on a computer and copy it to the memory card."));
+      "Heads up: GitHub releases use modern HTTPS, and BlackBerry OS 5 may not negotiate TLS 1.2. If a download fails on the phone, grab the .jar on a computer and copy it to the memory card."));
     return;
   }
 
@@ -618,13 +603,13 @@ function renderGrid(){
   else { head.innerHTML=selectedSource; }
 
   if(WIDE){
-    cnt.innerHTML = (page==="saved") ? (list.length+" saved") : (list.length+" entries");
+    cnt.innerHTML = (page==="saved") ? (list.length+" saved") : (list.length+" JARs");
   } else {
-    cnt.innerHTML = (list.length+" items");
+    cnt.innerHTML = (list.length+" JARs");
   }
 
   if(!list.length){
-    grid.appendChild(makeEl("div","empty","No entries here. Try another source, category or search."));
+    grid.appendChild(makeEl("div","empty","No JAR entries here. Try another category or search."));
     return;
   }
 
